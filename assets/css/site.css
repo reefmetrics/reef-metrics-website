@@ -233,6 +233,7 @@ a:hover { text-decoration-color: currentColor; }
 .ico::before { content: ""; flex: none; width: 1.15em; height: 1.15em; background: currentColor; -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat; }
 .ico-github { --ico: url("/assets/icons/github.svg"); }
 .ico-discord { --ico: url("/assets/icons/discord.svg"); }
+.ico-easyeda { --ico: url("/assets/icons/easyeda.svg"); }
 .footer a:hover { color: var(--ink); }
 .footer > .wrap > .fine { grid-column: 1 / -1; padding-top: 28px; border-top: 1px solid var(--line); }
 @media (max-width: 700px) { .footer .wrap { grid-template-columns: 1fr 1fr; } .footer .wrap > :first-child { grid-column: 1 / -1; } }
@@ -278,7 +279,8 @@ html.js .unveil:not(.is-static) .port-list { position: absolute; width: 1px; hei
 @media (max-width: 700px) { .soon { grid-template-columns: 1fr; } }
 
 /* The open hardware render is square; keep it from dominating the section */
-#open .split, #no-controller .split { align-items: center; }
+#open .split, #no-controller .split, #easyeda .split { align-items: center; }
+#easyeda .split > img { width: 100%; height: auto; border-radius: 18px; }
 #no-controller .photo { border-radius: 0; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 80%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent), linear-gradient(to bottom, transparent, #000 22%, #000 80%, transparent); mask-composite: intersect; } /* blend the render's grey backdrop into the black page */
 #open .split > img { width: 100%; height: auto; max-width: min(620px, 70vh); aspect-ratio: 1; object-fit: contain; justify-self: center; }
 
