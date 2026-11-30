@@ -382,6 +382,14 @@ figure[data-labels] { position: relative; }
 .explore h3::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 12px; border-top: 1.5px solid var(--ink-2); border-right: 1.5px solid var(--ink-2); rotate: 45deg; translate: 0 -3px; }
 .explore p { margin-top: 10px; color: var(--ink-2); }
 @media (max-width: 760px) { .explore { grid-template-columns: 1fr; } }
+.video-link { position: relative; display: block; margin-top: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.video-link img { display: block; width: 100%; height: auto; transition: transform 0.4s ease; }
+.video-link:hover img { transform: scale(1.02); }
+.video-play { position: absolute; inset: 0; margin: auto; width: clamp(64px, 8vw, 88px); aspect-ratio: 1; border-radius: 50%; background: rgba(0, 0, 0, 0.55); border: 1.5px solid rgba(255, 255, 255, 0.85); transition: background 0.2s; }
+.video-play::after { content: ""; position: absolute; top: 50%; left: 54%; translate: -50% -50%; border-left: 0.42em solid #fff; border-top: 0.27em solid transparent; border-bottom: 0.27em solid transparent; font-size: clamp(40px, 5vw, 56px); }
+.video-link:hover .video-play, .video-link:focus-visible .video-play { background: var(--teal); }
+.video-note { margin-top: 12px; }
+@media (prefers-reduced-motion: reduce) { .video-link img { transition: none; } .video-link:hover img { transform: none; } }
 
 .footer-note { margin-top: 14px; max-width: 22rem; }
 
