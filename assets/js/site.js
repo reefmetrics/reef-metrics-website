@@ -329,3 +329,28 @@ function checkoutUrl(tags) {
   url.searchParams.set("client_reference_id", reference);
   return url.toString();
 }
+
+// Video: the poster links to YouTube. A plain click swaps in YouTube's player,
+// in privacy-enhanced (no-cookie) mode, so nothing loads from YouTube until a
+// visitor presses play. Modified clicks and no-JS visitors just follow the link.
+(function () {
+  document.querySelectorAll(".video-link[data-video-id]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const id = link.dataset.videoId;
+      if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+      event.preventDefault();
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+      frame.title = link.dataset.videoTitle || "Video";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      const holder = document.createElement("div");
+      holder.className = "video-frame";
+      holder.appendChild(frame);
+      link.replaceWith(holder);
+      frame.focus();
+    });
+  });
+})();
